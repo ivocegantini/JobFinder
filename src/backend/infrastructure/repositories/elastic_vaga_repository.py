@@ -61,7 +61,7 @@ class ElasticVagaRepository(VagaRepository):
                 salary_range["lte"] = salario_maximo
 
             query["bool"]["filter"].append({"range": {"salario": salary_range}})
-
+        
         response = await self._client.search(
             index=self.INDEX_NAME,
             body=query,            

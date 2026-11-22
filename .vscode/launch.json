@@ -24,6 +24,32 @@
             "program": "${workspaceFolder}\\src\\backend\\inicializa_elastic.py", 
             "console": "integratedTerminal",            
             "justMyCode": true
-        }       
+        },
+        {
+            "name": "Backend: testes com cobertura (pytest)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": [
+                "-c", "tests/pytest.ini",
+                "--rootdir=tests",
+                "tests",
+                "--cov=.",
+                "--cov-config=tests/.coveragerc",
+                "--cov-report=term-missing",
+                "--cov-report=html"
+            ],
+            "cwd": "${workspaceFolder}/src/backend",
+            "env": { "PYTHONPATH": "${workspaceFolder}/src/backend" },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Frontend: testes com cobertura (vitest)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run test:coverage",
+            "cwd": "${workspaceFolder}/src/frontend"
+        }
     ]
 }
